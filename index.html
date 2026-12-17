@@ -203,7 +203,6 @@
         <button class="kk-iconbtn kk-iconbtn--sm kk-dialog-close" id="info-close" type="button" data-info-close>
             <svg class="kk-icon" aria-hidden="true"><use href="#kk-close"/></svg>
         </button>
-        <p class="kk-eyebrow" id="info-kicker"></p>
         <h2 class="kk-dialog-title" id="info-title"></h2>
         <div class="kk-dialog-body">
             <ol class="kk-steps" id="info-steps"></ol>
@@ -255,7 +254,6 @@
                 quantity: 'จำนวน',
                 infoLabel: 'ข้อมูลเพิ่มเติม',
                 infoClose: 'ปิด',
-                infoKicker: 'คำแนะนำ',
                 infoTitle: 'วิธีคำนวณความคุ้ม',
                 infoSteps: [
                     'เพิ่มไอเทมที่อยู่ในแพ็ค',
@@ -301,7 +299,6 @@
                 quantity: 'Quantity',
                 infoLabel: 'More information',
                 infoClose: 'Close',
-                infoKicker: 'Guide',
                 infoTitle: 'How the calculator works',
                 infoSteps: [
                     'Add the items in the pack',
@@ -475,7 +472,6 @@
             infoToggle.setAttribute('aria-label', t('infoLabel'));
             infoToggle.title = t('infoLabel');
             document.getElementById('info-close').setAttribute('aria-label', t('infoClose'));
-            document.getElementById('info-kicker').textContent = t('infoKicker');
             document.getElementById('info-title').textContent = t('infoTitle');
             document.getElementById('info-steps').innerHTML = t('infoSteps')
                 .map(step => `<li>${step}</li>`)
