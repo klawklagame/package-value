@@ -92,6 +92,7 @@
         .pv-tier-min { color: var(--ink-muted); }
         .kk-dialog-body .pv-updated { padding-top: var(--space-3); border-top: 1px solid var(--line); font-size: 12px; line-height: 16px; color: var(--ink-muted); text-align: center; }
         .pv-tiers { display: grid; gap: var(--space-2); }
+        .kk-dialog-body .pv-disclaimer { margin: 0; padding: var(--space-3); background: var(--raised); border-radius: var(--radius-md); font-size: 13px; line-height: 20px; color: var(--ink-muted); }
 
         @media (max-width: 719px) {
             .pv-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
@@ -215,6 +216,7 @@
                 <h3 class="kk-label" id="value-rate-title"></h3>
                 <div class="pv-tiers" id="value-rate-list"></div>
             </div>
+            <p class="pv-disclaimer" id="info-disclaimer"></p>
             <p class="pv-updated" id="info-updated"></p>
         </div>
     </section>
@@ -264,6 +266,7 @@
                 gemRateTitle: 'อัตราราคาเพชรล่าสุด',
                 valueRateTitle: 'เกณฑ์ระดับความคุ้ม',
                 belowMin: 'ต่ำกว่า 20%',
+                disclaimer: 'เมื่อกดปุ่มไปยังสโตร์ ระบบจะพาไปเว็บ Supercell Store พร้อมกรอกโค้ด KLAWKLA อัตโนมัติ เมื่อคุณซื้อข้อเสนอที่นั่น แกล้วจะได้รับส่วนแบ่งเล็ก ๆ ด้วย ขอบคุณทุกท่านที่สนับสนุน',
                 updated: 'อัปเดตล่าสุด 28 พฤศจิกายน 2569',
                 store: 'สโตร์',
                 storeUrl: 'https://store.supercell.com/th/clashofclans?boost=KLAWKLA',
@@ -309,6 +312,7 @@
                 gemRateTitle: 'Latest gem prices',
                 valueRateTitle: 'Value rating scale',
                 belowMin: 'Below 20%',
+                disclaimer: 'The Store button opens the Supercell Store with the code KLAWKLA filled in. When you buy an offer there, KLAWKLA gets a small share. Thank you for your support!',
                 updated: 'Last updated 28 November 2026',
                 store: 'Store',
                 storeUrl: 'https://store.supercell.com/clashofclans?boost=KLAWKLA',
@@ -482,6 +486,7 @@
                 .map(rate => `<div class="pv-rate">${gemAmount(rate.gems)}<strong>${fmt(rate.thb)}${NBSP}${t('currency')}</strong></div>`)
                 .join('');
             document.getElementById('value-rate-title').textContent = t('valueRateTitle');
+            document.getElementById('info-disclaimer').textContent = t('disclaimer');
             document.getElementById('info-updated').textContent = t('updated');
             document.getElementById('value-rate-list').innerHTML = valueLevels
                 .map(level => `<div class="pv-tier"><span class="pv-tier-min">${valueLevelText(level)}</span><span ${TIER_TAG[level.key]}>${t(level.key)}</span></div>`)
